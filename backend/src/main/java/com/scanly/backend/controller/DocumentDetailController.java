@@ -23,9 +23,11 @@ import org.springframework.web.bind.annotation.*;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.math.BigDecimal;
 import java.util.Map;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Objects;
 import java.util.UUID;
 
 /**
@@ -103,10 +105,10 @@ public class DocumentDetailController {
 
     /**
      * Update invoice fields (called when auditor edits extracted data).
-     * TODO: Write an AuditLog entry for each changed field.
      */
     @PutMapping("/{id}/invoice")
     @PreAuthorize("hasAnyRole('ADMIN', 'AUDITOR')")
+    @Transactional
     public ResponseEntity<?> updateInvoice(
         @PathVariable UUID id,
         @RequestBody Invoice updatedInvoice,
@@ -118,7 +120,7 @@ public class DocumentDetailController {
                 if (existing == null) {
                     return ResponseEntity.notFound().<Invoice>build();
                 }
-                String previousTotal = String.valueOf(existing.getTotalAmount());
+                recordInvoiceChanges(existing, updatedInvoice, currentUser);
                 // Apply editable fields
                 existing.setInvoiceNumber(updatedInvoice.getInvoiceNumber());
                 existing.setVendorName(updatedInvoice.getVendorName());
@@ -136,11 +138,36 @@ public class DocumentDetailController {
                 existing.setCurrency(updatedInvoice.getCurrency());
                 syncLineItems(existing, updatedInvoice.getLineItems());
                 Invoice saved = invoiceRepository.save(existing);
-                auditService.recordInvoice(saved, currentUser, AuditAction.EDIT, "invoice", previousTotal,
-                    String.valueOf(saved.getTotalAmount()));
                 return ResponseEntity.ok(saved);
             })
             .orElse(ResponseEntity.notFound().build());
+    }
+
+    private void recordInvoiceChanges(Invoice existing, Invoice updated, User user) {
+        recordInvoiceChange(existing, user, "invoiceNumber", existing.getInvoiceNumber(), updated.getInvoiceNumber());
+        recordInvoiceChange(existing, user, "vendorName", existing.getVendorName(), updated.getVendorName());
+        recordInvoiceChange(existing, user, "vendorAddress", existing.getVendorAddress(), updated.getVendorAddress());
+        recordInvoiceChange(existing, user, "vendorGstin", existing.getVendorGstin(), updated.getVendorGstin());
+        recordInvoiceChange(existing, user, "buyerName", existing.getBuyerName(), updated.getBuyerName());
+        recordInvoiceChange(existing, user, "buyerAddress", existing.getBuyerAddress(), updated.getBuyerAddress());
+        recordInvoiceChange(existing, user, "buyerGstin", existing.getBuyerGstin(), updated.getBuyerGstin());
+        recordInvoiceChange(existing, user, "invoiceDate", existing.getInvoiceDate(), updated.getInvoiceDate());
+        recordInvoiceChange(existing, user, "dueDate", existing.getDueDate(), updated.getDueDate());
+        recordInvoiceChange(existing, user, "subtotal", existing.getSubtotal(), updated.getSubtotal());
+        recordInvoiceChange(existing, user, "taxAmount", existing.getTaxAmount(), updated.getTaxAmount());
+        recordInvoiceChange(existing, user, "discountAmount", existing.getDiscountAmount(), updated.getDiscountAmount());
+        recordInvoiceChange(existing, user, "totalAmount", existing.getTotalAmount(), updated.getTotalAmount());
+        recordInvoiceChange(existing, user, "currency", existing.getCurrency(), updated.getCurrency());
+    }
+
+    private void recordInvoiceChange(Invoice invoice, User user, String field, Object previous, Object updated) {
+        boolean changed = previous instanceof BigDecimal previousAmount && updated instanceof BigDecimal updatedAmount
+            ? previousAmount.compareTo(updatedAmount) != 0
+            : !Objects.equals(previous, updated);
+        if (changed) {
+            auditService.recordInvoice(invoice, user, AuditAction.EDIT, field,
+                Objects.toString(previous, null), Objects.toString(updated, null));
+        }
     }
 
     /**
