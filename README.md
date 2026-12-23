@@ -448,12 +448,7 @@ All tables have indexes on foreign keys, status columns, and date columns for ef
 
 ## Contributing
 
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/my-feature`
-3. Make your changes and ensure the backend compiles: `./mvnw package -DskipTests`
-4. Test the full stack with Docker: `docker compose up --build -d`
-5. Commit and push: `git commit -m "feat: add my feature"`
-6. Open a Pull Request
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, testing guidance, and pull request conventions.
 
 ---
 
