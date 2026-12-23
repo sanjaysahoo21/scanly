@@ -11,6 +11,7 @@
 
 - [Overview](#overview)
 - [Features](#features)
+- [Screenshots](#screenshots)
 - [Tech Stack](#tech-stack)
 - [Architecture](#architecture)
 - [Project Structure](#project-structure)
@@ -19,6 +20,7 @@
 - [Running the Application](#running-the-application)
   - [Full Stack with Docker (Recommended)](#full-stack-with-docker-recommended)
   - [Frontend Only (Development)](#frontend-only-development)
+  - [Local Demo Mode](#local-demo-mode)
   - [Backend Only (Local Development)](#backend-only-local-development)
 - [API Reference](#api-reference)
 - [Key Workflows](#key-workflows)
@@ -77,6 +79,24 @@ The system supports multi-user organisations, role-based access, full audit logg
 
 ---
 
+## Screenshots
+
+These screenshots show the dashboard, document list, and upload flow using sample data.
+
+### Dashboard
+
+![Scanly dashboard](docs/images/dashboard-demo.png)
+
+### Documents
+
+![Scanly documents](docs/images/documents-demo.png)
+
+### Upload Documents
+
+![Scanly document upload](docs/images/upload-demo.png)
+
+---
+
 ## Tech Stack
 
 | Layer | Technology |
@@ -95,40 +115,9 @@ The system supports multi-user organisations, role-based access, full audit logg
 
 ## Architecture
 
-```
-┌─────────────────────────────────────────┐
-│               Browser                   │
-│  React SPA (Vite dev server :5173)      │
-│  Proxies /api/* → backend :8081         │
-└────────────────────┬────────────────────┘
-                     │ HTTP/JSON
-┌────────────────────▼────────────────────┐
-│         Spring Boot API (:8081)         │
-│  ┌──────────────┐  ┌───────────────┐   │
-│  │  Controllers │  │   Services    │   │
-│  │  /auth       │  │  Document     │   │
-│  │  /documents  │  │  Invoice      │   │
-│  │  /invoices   │  │  AuditLog     │   │
-│  │  /audit-logs │  │  GroqAI       │   │
-│  │  /dashboard  │  │  Export       │   │
-│  └──────────────┘  └───────┬───────┘   │
-│                            │           │
-│  ┌─────────────────────────▼─────────┐ │
-│  │  External APIs / OCR              │ │
-│  │  • Groq LLM API (HTTPS)          │ │
-│  │  • Tesseract OCR (in-process)    │ │
-│  └───────────────────────────────────┘ │
-└────────────────────┬────────────────────┘
-                     │ JDBC
-┌────────────────────▼────────────────────┐
-│         PostgreSQL 16 (:5432)           │
-│  Tables: users, organizations,          │
-│          documents, invoices,           │
-│          line_items, audit_logs         │
-└─────────────────────────────────────────┘
-```
+![Scanly system architecture](docs/images/scanly-architecture.svg)
 
-In Docker Compose, the backend and database run in an isolated Docker network. The host maps port `5433 → 5432` (so it doesn't conflict with any locally installed PostgreSQL), and `8081 → 8081` for the API.
+The frontend runs on port `3000` in development. The backend and PostgreSQL run in Docker; the database is exposed on host port `5433`, and the API on `8081`. Document processing runs asynchronously inside the Spring Boot application.
 
 ---
 
@@ -287,6 +276,18 @@ npm run dev
 ```
 
 The Vite dev server proxies all `/api/*` requests to `http://localhost:8081`.
+
+### Local Demo Mode
+
+To browse the frontend without starting the backend, use the local-only demo API:
+
+```bash
+cd frontend
+npm ci
+npm run dev:demo
+```
+
+Open [http://localhost:3000](http://localhost:3000). Demo mode provides sample data and a visible notice in the app. It does not contact the backend, persist changes, or read/write real authentication credentials. The demo server binds to `127.0.0.1`; do not use demo data as production data.
 
 ### Running Tests
 

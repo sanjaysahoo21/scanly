@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" role="img" aria-labelledby="title description">
+  <title id="title">Scanly invoice processing flow</title>
+  <desc id="description">An uploaded PDF, JPG, or PNG is validated, stored, and processed asynchronously. PDFBox or Tesseract extracts text, Groq structures invoice data, validation and duplicate checks run, then the document is completed, flagged for review, or marked failed.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#0f172a" flood-opacity=".08"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="900" rx="26" fill="#f5f8fc"/>
+  <text x="64" y="62" fill="#0f172a" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="30" font-weight="700">Invoice processing flow</text>
+  <text x="64" y="94" fill="#526176" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16">The implemented async workflow, from upload to review</text>
+
+  <g filter="url(#shadow)">
+    <rect x="430" y="130" width="420" height="95" rx="18" fill="#ffffff"/>
+    <rect x="430" y="260" width="420" height="95" rx="18" fill="#ffffff"/>
+    <rect x="430" y="390" width="420" height="95" rx="18" fill="#ffffff"/>
+    <rect x="135" y="535" width="430" height="125" rx="18" fill="#ffffff"/>
+    <rect x="715" y="535" width="430" height="125" rx="18" fill="#ffffff"/>
+    <rect x="430" y="710" width="420" height="100" rx="18" fill="#ffffff"/>
+  </g>
+
+  <g font-family="Inter,Segoe UI,Arial,sans-serif">
+    <circle cx="470" cy="177" r="20" fill="#ccfbf1"/>
+    <text x="470" y="183" text-anchor="middle" fill="#0f766e" font-size="16" font-weight="700">1</text>
+    <text x="506" y="171" fill="#0f172a" font-size="20" font-weight="700">Upload and validate</text>
+    <text x="506" y="198" fill="#526176" font-size="14">Accept supported PDF, JPG or PNG files up to 10 MB.</text>
+
+    <circle cx="470" cy="307" r="20" fill="#dbeafe"/>
+    <text x="470" y="313" text-anchor="middle" fill="#1d4ed8" font-size="16" font-weight="700">2</text>
+    <text x="506" y="301" fill="#0f172a" font-size="20" font-weight="700">Store document</text>
+    <text x="506" y="328" fill="#526176" font-size="14">Save the file and create a PENDING document record.</text>
+
+    <circle cx="470" cy="437" r="20" fill="#ede9fe"/>
+    <text x="470" y="443" text-anchor="middle" fill="#6d28d9" font-size="16" font-weight="700">3</text>
+    <text x="506" y="431" fill="#0f172a" font-size="20" font-weight="700">Start background processing</text>
+    <text x="506" y="458" fill="#526176" font-size="14">Spring @Async runs the document processing task.</text>
+
+    <text x="166" y="570" fill="#0f172a" font-size="19" font-weight="700">PDF document</text>
+    <text x="166" y="602" fill="#526176" font-size="15">Apache PDFBox extracts selectable text.</text>
+    <text x="166" y="631" fill="#2563eb" font-size="13" font-weight="600">PDF → text</text>
+
+    <text x="746" y="570" fill="#0f172a" font-size="19" font-weight="700">Image document</text>
+    <text x="746" y="602" fill="#526176" font-size="15">Tesseract OCR reads text from the image.</text>
+    <text x="746" y="631" fill="#7c3aed" font-size="13" font-weight="600">JPG / PNG → OCR text</text>
+
+    <circle cx="470" cy="760" r="20" fill="#fef3c7"/>
+    <text x="470" y="766" text-anchor="middle" fill="#b45309" font-size="16" font-weight="700">4</text>
+    <text x="506" y="749" fill="#0f172a" font-size="20" font-weight="700">Parse, save and validate</text>
+    <text x="506" y="777" fill="#526176" font-size="14">Groq structures fields and line items;</text>
+    <text x="506" y="798" fill="#526176" font-size="14">math/tax validation and duplicate checks follow.</text>
+  </g>
+
+  <path d="M640 225 V250" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M640 355 V380" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M640 485 V510 H350 V525" fill="none" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M640 485 V510 H930 V525" fill="none" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M350 660 V680 H640 V700" fill="none" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M930 660 V680 H640 V700" fill="none" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="90" y="835" width="340" height="52" rx="14" fill="#ecfdf5"/>
+    <rect x="470" y="835" width="340" height="52" rx="14" fill="#fffbeb"/>
+    <rect x="850" y="835" width="340" height="52" rx="14" fill="#fef2f2"/>
+  </g>
+  <g font-family="Inter,Segoe UI,Arial,sans-serif" text-anchor="middle">
+    <text x="260" y="858" fill="#047857" font-size="15" font-weight="700">COMPLETED</text>
+    <text x="260" y="878" fill="#526176" font-size="12">Invoice saved and audit event recorded</text>
+    <text x="640" y="858" fill="#b45309" font-size="15" font-weight="700">NEEDS_REVIEW</text>
+    <text x="640" y="878" fill="#526176" font-size="12">Low confidence or user review needed</text>
+    <text x="1020" y="858" fill="#b91c1c" font-size="15" font-weight="700">FAILED</text>
+    <text x="1020" y="878" fill="#526176" font-size="12">Processing or parsing error</text>
+  </g>
+  <path d="M640 810 V820 H260 V825" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M640 810 V825" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M640 820 H1020 V825" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+</svg>

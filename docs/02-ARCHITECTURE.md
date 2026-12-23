@@ -2,6 +2,12 @@
 
 ---
 
+## Current Implementation
+
+The diagram below reflects the current code: the Spring Boot application handles uploads and launches processing with `@Async`; there is no message broker or separate worker service. The remaining sections are retained design proposals and may describe technologies or components that are not implemented.
+
+![Current Scanly system architecture](images/scanly-architecture.svg)
+
 ## 1. High-Level Architecture Diagram
 
 ```

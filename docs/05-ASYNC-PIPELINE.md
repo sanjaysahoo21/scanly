@@ -2,6 +2,12 @@
 
 ---
 
+## Current Implementation
+
+![Current invoice processing flow](images/invoice-processing-flow.svg)
+
+The application starts document processing with Spring `@Async`. It uses PDFBox for PDF text extraction, Tesseract for image OCR, Groq for structured invoice parsing, then validates and checks for duplicates. The remaining sections are aspirational design notes; RabbitMQ, Redis, and the described queue/retry infrastructure are not part of the current implementation.
+
 ## 1. Why Asynchronous?
 
 Document parsing involves two inherently slow operations:
