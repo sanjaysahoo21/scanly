@@ -10,6 +10,7 @@ import InvoicesPage from './pages/InvoicesPage.jsx'
 import InvoiceDetailPage from './pages/InvoiceDetailPage.jsx'
 import AuditLogsPage from './pages/AuditLogsPage.jsx'
 import IntegrationsPage from './pages/IntegrationsPage.jsx'
+import NotFoundPage from './pages/NotFoundPage.jsx'
 import { isLoggedIn } from './services/authService.js'
 
 function ProtectedLayout() {
@@ -39,7 +40,7 @@ function App() {
         </Route>
 
         {/* Fallback */}
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   )

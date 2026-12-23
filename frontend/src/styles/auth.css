@@ -127,3 +127,36 @@
   position: relative;
   z-index: 1;
 }
+
+.not-found-page {
+  background: var(--color-bg);
+}
+
+.not-found-container {
+  max-width: 460px;
+  text-align: center;
+}
+
+.not-found-card h1 {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-2xl);
+}
+
+.not-found-card > p:not(.not-found-code) {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-6);
+}
+
+.not-found-code {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  margin-bottom: var(--space-2);
+}
+
+.not-found-link {
+  width: 100%;
+  text-decoration: none;
+}
