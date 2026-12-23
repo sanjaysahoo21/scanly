@@ -2,6 +2,19 @@
 
 ---
 
+## Current automated checks
+
+This document includes a forward-looking testing plan. The examples and coverage targets below are proposals; they do not imply that every listed test, fixture, or integration currently exists.
+
+The checks currently run in CI are:
+
+- Frontend unit tests: `cd frontend && npm ci && npm test -- --run`
+- Frontend production build: `cd frontend && npm run build`
+- Frontend dependency audit: `cd frontend && npm audit --audit-level=high`
+- Backend tests with PostgreSQL 16: `cd backend && ./mvnw test`
+
+As tests are added, update this document to distinguish implemented coverage from planned work.
+
 ## 1. Testing Pyramid
 
 ```

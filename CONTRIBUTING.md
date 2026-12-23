@@ -41,6 +41,7 @@ For frontend changes:
 ```bash
 cd frontend
 npm ci
+npm test -- --run
 npm run build
 ```
 

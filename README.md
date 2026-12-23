@@ -2,6 +2,9 @@
 
 > Intelligent invoice processing platform that automatically extracts, validates, audits, and exports invoice data using AI and OCR.
 
+[![CI](https://github.com/sanjaysahoo21/scanly/actions/workflows/ci.yml/badge.svg)](https://github.com/sanjaysahoo21/scanly/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 ---
 
 ## Table of Contents
@@ -78,7 +81,7 @@ The system supports multi-user organisations, role-based access, full audit logg
 
 | Layer | Technology |
 |-------|------------|
-| **Frontend** | React 18, Vite, React Router, Lucide Icons, Vanilla CSS |
+| **Frontend** | React 19, Vite, React Router, Lucide Icons, Vanilla CSS |
 | **Backend** | Spring Boot 4.1 (Java 21), Spring Security, Spring Data JPA |
 | **Database** | PostgreSQL 16 |
 | **AI / LLM** | Groq API (`openai/gpt-oss-120b` or configurable) |
@@ -132,7 +135,7 @@ In Docker Compose, the backend and database run in an isolated Docker network. T
 ## Project Structure
 
 ```
-final-year-project/
+scanly/
 ├── backend/                         # Spring Boot application
 │   ├── Dockerfile                   # Multi-stage build with Tesseract OCR
 │   ├── pom.xml
@@ -196,7 +199,7 @@ final-year-project/
 ## Prerequisites
 
 - **Docker Desktop** (with Docker Compose v2) — [Install](https://www.docker.com/products/docker-desktop/)
-- **Node.js 20+** and **npm** — for running the frontend locally
+- **Node.js 20.19+ or 22.12+** and **npm** — for running the frontend locally
 - **Java 21+** and **Maven** — only needed if running the backend outside Docker
 - A **Groq API key** — free at [console.groq.com](https://console.groq.com)
 
@@ -249,11 +252,11 @@ Then start the frontend:
 
 ```bash
 cd frontend
-npm install       # first time only
+npm ci            # first time and clean installs
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 **Useful Docker commands:**
 
@@ -279,11 +282,25 @@ If the backend is already running (Docker or local):
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
 The Vite dev server proxies all `/api/*` requests to `http://localhost:8081`.
+
+### Running Tests
+
+```bash
+cd frontend
+npm ci
+npm test -- --run
+npm run build
+
+cd ../backend
+./mvnw test
+```
+
+GitHub Actions runs these frontend checks, audits dependencies for high-severity vulnerabilities, and runs the backend tests against PostgreSQL 16.
 
 ---
 
